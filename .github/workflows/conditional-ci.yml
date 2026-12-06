@@ -1,9 +1,6 @@
-name: Build and Conditional Test
-on:
-  push:
-    branches:
-      - main
-      - 'feature/**'
+name: Conditional CI Pipeline
+
+on: push
 
 jobs:
   build:
@@ -18,7 +15,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     needs: build
-    if: startsWith(github.ref, 'refs/heads/feature/')
+    if: startsWith(github.ref, 'refs/heads/feature/') && success()
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
