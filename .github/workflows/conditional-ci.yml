@@ -1,5 +1,4 @@
 name: Build and Conditional Test
-
 on:
   push:
     branches:
